@@ -1,0 +1,12 @@
+<Project>
+  <!--
+    Zajednička podešavanja za sve projekte u rešenju. MSBuild ovaj fajl automatski
+    uključuje u svaki .csproj ispod ovog foldera, pa se pravila pišu samo jednom.
+  -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Pravilo projekta: build mora da prođe bez ijednog upozorenja. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

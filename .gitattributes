@@ -1,0 +1,8 @@
+# Git sam prepoznaje tekstualne fajlove i u repozitorijumu ih čuva sa LF krajevima redova,
+# a na Windowsu ih otpakuje sa CRLF. Tako nema upozorenja „LF will be replaced by CRLF"
+# i nema lažnih izmena kada se projekat otvori na drugom računaru.
+* text=auto
+
+# Binarni fajlovi se nikad ne menjaju.
+*.docx binary
+*.png binary

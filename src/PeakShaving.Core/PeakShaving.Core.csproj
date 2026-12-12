@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Jezgro (MODEL): sva matematika. Ne referencira WPF ni PeakShaving.App. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Testovi vide i članove označene sa „internal" (npr. RadialPowerFlow.SolveWithFixedIterations),
+      koji služe samo proveri, a ne treba da ih koristi aplikacija.
+    -->
+    <InternalsVisibleTo Include="PeakShaving.Core.Tests" />
+  </ItemGroup>
+
+</Project>

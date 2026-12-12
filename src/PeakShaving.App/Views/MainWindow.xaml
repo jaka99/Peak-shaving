@@ -1,0 +1,9 @@
+<Window x:Class="PeakShaving.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Peak Shaving &amp; Demand Control"
+        Height="720" Width="1280"
+        WindowStartupLocation="CenterScreen">
+    <!-- Prazan prozor iz faze 0. Raspored (parametri, grafici, pokazatelji) dolazi u fazi 6. -->
+    <Grid />
+</Window>
