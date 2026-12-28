@@ -2,7 +2,7 @@ namespace PeakShaving.Core.Models;
 
 /// <summary>
 /// Rezultat cele simulacije: niz koraka i parametri sa kojima je pokrenuta.
-/// Pravi ga Simulator; koriste ga obračun (faza 4), prozor (faza 6) i izvoz u CSV (faza 7).
+/// Pravi ga Simulator; koriste ga obračun i prozor.
 /// </summary>
 public sealed record SimulationResult
 {

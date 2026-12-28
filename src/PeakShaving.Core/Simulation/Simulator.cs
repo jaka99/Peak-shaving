@@ -5,7 +5,7 @@ namespace PeakShaving.Core.Simulation;
 /// <summary>
 /// Pokreće simulaciju nad celim profilom opterećenja: u svakom koraku kontroler odlučuje o bateriji
 /// i agregatu, a rezultat koraka se pamti. Baterija počinje sa zadatom početnom energijom i njeno
-/// stanje se prenosi iz koraka u korak. U fazi 6 ga poziva ViewModel, a u fazi 4 obračun.
+/// stanje se prenosi iz koraka u korak. Poziva ga ViewModel (preko SimulationComparison).
 /// </summary>
 public static class Simulator
 {

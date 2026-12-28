@@ -1,0 +1,10 @@
+{
+  "name": "3. Nedovoljan kapacitet i snaga baterije",
+  "description": "Isti dan kao u scenariju 2, ali sa malom baterijom (200 kWh, 100 kW) i malim agregatom (100 kW): vrh ostaje delimično nepokriven.",
+  "networkFile": "../network.json",
+  "profileFile": "../profiles/long-peak-day.csv",
+  "gridLimitKw": 1150,
+  "battery": { "capacityKwh": 200, "minEnergyKwh": 20, "maxEnergyKwh": 190, "maxChargePowerKw": 80, "maxDischargePowerKw": 100, "chargeEfficiency": 0.95, "dischargeEfficiency": 0.95, "initialEnergyKwh": 190 },
+  "generator": { "nominalPowerKw": 100 },
+  "prices": { "demandPriceRsdPerKwMonth": 1000, "energyPriceRsdPerKwh": 15, "generatorPriceRsdPerKwh": 40 }
+}

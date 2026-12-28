@@ -2,7 +2,7 @@ namespace PeakShaving.Core.Models;
 
 /// <summary>
 /// Pokazatelji jedne simulacije („bez upravljanja" ili „sa upravljanjem"), kako ih traži
-/// specifikacija za tabelarni pregled. Pravi ih SummaryCalculator; u fazi 6 su kolone tabele u prozoru.
+/// specifikacija za tabelarni pregled. Pravi ih SummaryCalculator; to su kolone tabele u prozoru.
 /// </summary>
 public sealed record ScenarioIndicators
 {

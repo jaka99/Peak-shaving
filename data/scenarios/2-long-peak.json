@@ -1,0 +1,10 @@
+{
+  "name": "2. Dan sa izraženim i dugim vrhom",
+  "description": "Vrh od +400 kW u trajanju 4 h. Baterija se isprazni do E_min, pa agregat preuzima ostatak.",
+  "networkFile": "../network.json",
+  "profileFile": "../profiles/long-peak-day.csv",
+  "gridLimitKw": 1150,
+  "battery": { "capacityKwh": 500, "minEnergyKwh": 50, "maxEnergyKwh": 475, "maxChargePowerKw": 150, "maxDischargePowerKw": 250, "chargeEfficiency": 0.95, "dischargeEfficiency": 0.95, "initialEnergyKwh": 475 },
+  "generator": { "nominalPowerKw": 400 },
+  "prices": { "demandPriceRsdPerKwMonth": 1000, "energyPriceRsdPerKwh": 15, "generatorPriceRsdPerKwh": 40 }
+}

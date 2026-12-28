@@ -2,7 +2,7 @@ namespace PeakShaving.Core.Models;
 
 /// <summary>
 /// Parametri lokalnog agregata. Agregat pokriva deo prekoračenja koji baterija ne može,
-/// najviše do svoje nominalne snage. Koriste ga SimulationParameters i, u fazi 3, kontroler.
+/// najviše do svoje nominalne snage. Koriste ga SimulationParameters i kontroler.
 /// </summary>
 public sealed record GeneratorParameters
 {

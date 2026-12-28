@@ -2,7 +2,7 @@ namespace PeakShaving.Core.Models;
 
 /// <summary>
 /// Svi parametri jedne simulacije na jednom mestu: zadata granica snage iz mreže i parametri
-/// baterije, agregata i cena. U fazi 6 ih skuplja ViewModel iz polja u prozoru i predaje simulatoru.
+/// baterije, agregata i cena. Skuplja ih ViewModel iz polja u prozoru i predaje simulatoru.
 /// </summary>
 public sealed record SimulationParameters
 {

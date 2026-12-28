@@ -2,7 +2,7 @@ namespace PeakShaving.Core.Models;
 
 /// <summary>
 /// Rezultat jednog proračuna tokova snaga: tokovi i gubici po vodovima, naponi čvorova i
-/// snaga na napojnoj tački. Pravi ga RadialPowerFlow; u fazi 3 kontroler iz njega čita
+/// snaga na napojnoj tački. Pravi ga RadialPowerFlow; kontroler iz njega čita
 /// snagu na korenu, a simulator pamti napone i gubitke za grafike.
 /// </summary>
 public sealed class PowerFlowResult

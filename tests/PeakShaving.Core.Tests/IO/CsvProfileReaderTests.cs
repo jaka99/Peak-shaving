@@ -124,7 +124,7 @@ public class CsvProfileReaderTests
     [Fact]
     public void Read_UnevenTimeStep_IsRejected()
     {
-        // Korak 15 min pa 30 min: petnaestominutni proseci u fazi 4 ne bi bili tačni.
+        // Korak 15 min pa 30 min: petnaestominutni proseci ne bi bili tačni.
         const string csv =
             """
             timestamp,load_kw

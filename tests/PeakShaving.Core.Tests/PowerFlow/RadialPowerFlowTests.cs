@@ -4,8 +4,8 @@ using PeakShaving.Core.PowerFlow;
 namespace PeakShaving.Core.Tests.PowerFlow;
 
 /// <summary>
-/// Testovi tokova snaga metodom sumiranja snaga. Prvi test je ručno izračunat primer iz
-/// faze 2 u PLAN.md; ostali proveravaju fizičke osobine rezultata (bilans snaga, pad napona,
+/// Testovi tokova snaga metodom sumiranja snaga. Prvi test je ručno izračunat primer;
+/// ostali proveravaju fizičke osobine rezultata (bilans snaga, pad napona,
 /// uticaj injekcije baterije).
 /// </summary>
 public class RadialPowerFlowTests
@@ -18,7 +18,7 @@ public class RadialPowerFlowTests
     [Fact]
     public void TwoNode_HandCalculatedExample_Converges()
     {
-        // PLAN.md, faza 2, test 1: U0 = 10 kV, R = 1 Ω, X = 2 Ω, P = 1000 kW, Q = 500 kvar.
+        // Ručni primer: U0 = 10 kV, R = 1 Ω, X = 2 Ω, P = 1000 kW, Q = 500 kvar.
         var result = new RadialPowerFlow(TestNetworks.TwoNode()).Solve(TwoNodeLoad());
 
         Assert.Equal(1013.03, result.RootActivePowerKw, tolerance: 0.01);
@@ -31,9 +31,9 @@ public class RadialPowerFlowTests
     }
 
     [Fact]
-    public void TwoNode_FirstIteration_MatchesTableInPlan()
+    public void TwoNode_FirstIteration_MatchesHandCalculation()
     {
-        // Iteracija 1 (tabela u PLAN.md), naponi su još U0 = 10 kV:
+        // Iteracija 1 (ručna tabela), naponi su još U0 = 10 kV:
         // ΔP = R·(P² + Q²)/U² = 1 · (1000² + 500²) / 10² = 12 500 W = 12,50 kW
         // ΔQ = X·(P² + Q²)/U² = 2 · 1 250 000 / 100     = 25 000 W  = 25,00 kvar
         // P_početak = 1012,50 kW, Q_početak = 525,00 kvar
@@ -49,7 +49,7 @@ public class RadialPowerFlowTests
     }
 
     [Fact]
-    public void TwoNode_SecondIteration_MatchesTableInPlan()
+    public void TwoNode_SecondIteration_MatchesHandCalculation()
     {
         // Iteracija 2: U1 = 9,79375 kV → ΔP = 1 250 000 / 9,79375² W = 13,03 kW → P_početak = 1013,03 kW;
         // U1 = 10 kV − (1013,03·1 + 526,06·2)/10 V = 9793,48 V.
@@ -64,7 +64,7 @@ public class RadialPowerFlowTests
     [Fact]
     public void ZeroImpedance_RootPowerEqualsLoads_AndVoltagesEqualRoot()
     {
-        // PLAN.md, faza 2, test 2: bez R i X nema gubitaka ni pada napona.
+        // Bez R i X nema gubitaka ni pada napona.
         var network = TestNetworks.Example(withImpedances: false);
         var powers = LoadDistribution.Distribute(network, totalLoadKw: 1000.0);
 
@@ -79,7 +79,7 @@ public class RadialPowerFlowTests
     [Fact]
     public void ExampleNetwork_PowerBalance_RootEqualsLoadsPlusLosses()
     {
-        // PLAN.md, faza 2, test 3: sva snaga uzeta iz mreže ili se potroši, ili izgubi u vodovima.
+        // Sva snaga uzeta iz mreže ili se potroši, ili izgubi u vodovima.
         var network = TestNetworks.Example();
         var powers = LoadDistribution.Distribute(network, totalLoadKw: 1500.0);
 
@@ -95,7 +95,7 @@ public class RadialPowerFlowTests
     [Fact]
     public void BatteryInjection_ReducesRootPowerAndLossOnMainLine()
     {
-        // PLAN.md, faza 2, test 4: baterija u čvoru 1 ulazi kao negativno opterećenje.
+        // Baterija u čvoru 1 ulazi kao negativno opterećenje.
         var network = TestNetworks.Example();
         var withoutBattery = LoadDistribution.Distribute(network, totalLoadKw: 1500.0);
         var withBattery = new Dictionary<int, NodePower>(withoutBattery)
@@ -119,7 +119,7 @@ public class RadialPowerFlowTests
     [Fact]
     public void ExampleNetwork_WithoutInjection_AllVoltagesBelowRoot()
     {
-        // PLAN.md, faza 2, test 5: svaki napon je manji od U0 kada snaga teče samo od korena ka potrošačima.
+        // Svaki napon je manji od U0 kada snaga teče samo od korena ka potrošačima.
         var network = TestNetworks.Example();
         var result = new RadialPowerFlow(network).Solve(LoadDistribution.Distribute(network, totalLoadKw: 1500.0));
 

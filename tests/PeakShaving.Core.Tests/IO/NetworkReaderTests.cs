@@ -6,11 +6,11 @@ namespace PeakShaving.Core.Tests.IO;
 
 /// <summary>
 /// Testovi čitanja mreže iz JSON-a i provere njene ispravnosti. Polazi se od primera
-/// mreže iz faze 5 u PLAN.md (koren + 5 čvorova), pa se u svakom testu kvari jedna stvar.
+/// mreže (koren + 5 čvorova), pa se u svakom testu kvari jedna stvar.
 /// </summary>
 public class NetworkReaderTests
 {
-    // Primer mreže iz PLAN.md (faza 5):
+    // Primer mreže:
     // 0 napojna tačka
     // └── 1 glavna sabirnica (baterija + agregat)
     //     ├── 2 serverska hala A
@@ -95,7 +95,7 @@ public class NetworkReaderTests
         // Svi čvorovi su obuhvaćeni, svaki tačno jednom.
         Assert.Equal([0, 1, 2, 3, 4, 5], order.Order());
 
-        // Za povratni prolaz (faza 2): kada se obrađuje čvor, svi njegovi potomci su već obrađeni.
+        // Za povratni prolaz tokova snaga: kada se obrađuje čvor, svi njegovi potomci su već obrađeni.
         foreach (var branch in network.Branches)
         {
             Assert.True(order.IndexOf(branch.ToNodeId) < order.IndexOf(branch.FromNodeId),
@@ -146,7 +146,7 @@ public class NetworkReaderTests
     {
         // Čvor 5 nije u ciklusu, ali visi ispod ciklusa 3 ↔ 4, pa do korena ne može da se stigne.
         // (Kada svaki čvor ima najviše jednog roditelja i postoji tačno jedan koren, čvor može
-        // biti odvojen od korena samo preko ciklusa — vidi objašnjenje u docs/faze/faza-1.md.)
+        // biti odvojen od korena samo preko ciklusa.)
         string json = Network(
             RootNode, MainBusNode,
             LoadNode(2, 1, 0.35), LoadNode(3, 4, 0.30), LoadNode(4, 3, 0.25), LoadNode(5, 3, 0.10));

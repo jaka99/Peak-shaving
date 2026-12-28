@@ -7,7 +7,7 @@ namespace PeakShaving.Core.Economics;
 /// Od dve simulacije nad istim profilom — bez upravljanja i sa upravljanjem — pravi sve pokazatelje
 /// iz specifikacije: obračunsku snagu, energije, broj i trajanje prekoračenja, nepokrivena prekoračenja,
 /// rad baterije i agregata, gubitke, neto uštedu i stanje baterije na početku svakog prekoračenja.
-/// U fazi 6 ga poziva ViewModel posle pokretanja simulacije.
+/// Poziva ga ViewModel posle pokretanja simulacije.
 /// </summary>
 public static class SummaryCalculator
 {

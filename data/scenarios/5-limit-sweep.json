@@ -1,0 +1,12 @@
+{
+  "name": "5. Isti mesec za više granica",
+  "description": "Profil i parametri iz scenarija 4, pokrenuti za granice od 1100 do 1400 kW.",
+  "networkFile": "../network.json",
+  "profileFile": "../profiles/month.csv",
+  "tariffFile": "../tariff-two-rate.csv",
+  "gridLimitKw": 1150,
+  "gridLimitsKw": [1100, 1150, 1200, 1250, 1300, 1400],
+  "battery": { "capacityKwh": 500, "minEnergyKwh": 50, "maxEnergyKwh": 475, "maxChargePowerKw": 150, "maxDischargePowerKw": 250, "chargeEfficiency": 0.95, "dischargeEfficiency": 0.95, "initialEnergyKwh": 475 },
+  "generator": { "nominalPowerKw": 100 },
+  "prices": { "demandPriceRsdPerKwMonth": 1000, "energyPriceRsdPerKwh": 15, "generatorPriceRsdPerKwh": 40 }
+}

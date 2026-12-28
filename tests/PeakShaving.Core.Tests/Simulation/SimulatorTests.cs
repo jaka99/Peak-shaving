@@ -6,15 +6,15 @@ namespace PeakShaving.Core.Tests.Simulation;
 
 /// <summary>
 /// Testovi simulatora i kontrolera (pravilo sa pragom). Prvi test je ručna tabela od 4 koraka
-/// iz faze 3 u PLAN.md, na mreži bez gubitaka; ostali proveravaju ograničenja baterije i
+/// izračunata ručno, na mreži bez gubitaka; ostali proveravaju ograničenja baterije i
 /// rad iterativne korekcije na mreži sa gubicima.
 /// </summary>
 public class SimulatorTests
 {
     private static readonly DateTime Start = new(2026, 1, 1, 0, 0, 0);
 
-    // Parametri iz faze 3 u PLAN.md.
-    private static SimulationParameters PlanParameters(double initialEnergyKwh = 120) => new()
+    // Parametri ručnog primera.
+    private static SimulationParameters ExampleParameters(double initialEnergyKwh = 120) => new()
     {
         GridLimitKw = 1100,
         Battery = new BatteryParameters
@@ -46,13 +46,13 @@ public class SimulatorTests
     [Fact]
     public void FourSteps_LosslessNetwork_MatchesHandCalculatedTable()
     {
-        // PLAN.md, faza 3, test 1 (mreža bez gubitaka, R = X = 0):
+        // Ručni primer (mreža bez gubitaka, R = X = 0):
         // | Korak | Opterećenje | P_dis | P_gen | P_chg | E posle   | Iz mreže |
         // | 1     | 1000        | 0     | 0     | 100   | 143,7500  | 1100     |
         // | 2     | 1400        | 100   | 200   | 0     | 117,4342  | 1100     |
         // | 3     | 1400        | 100   | 200   | 0     |  91,1184  | 1100     |
         // | 4     |  900        | 0     | 0     | 100   | 114,8684  | 1000     |
-        var result = Simulator.Run(Profile(1000, 1400, 1400, 900), TestNetworks.TwoNode(0, 0), PlanParameters());
+        var result = Simulator.Run(Profile(1000, 1400, 1400, 900), TestNetworks.TwoNode(0, 0), ExampleParameters());
 
         double[] expectedDischarge = [0, 100, 100, 0];
         double[] expectedGenerator = [0, 200, 200, 0];
@@ -81,7 +81,7 @@ public class SimulatorTests
     {
         // E₀ = 50 kWh: baterija može najviše (50 − 40) · 0,95 / 0,25 = 38 kW.
         // Opterećenje 1300 kW: potrebno 200 kW → baterija 38 kW, agregat 162 kW, baterija ostaje na E_min.
-        var result = Simulator.Run(Profile(1300, 1000), TestNetworks.TwoNode(0, 0), PlanParameters(initialEnergyKwh: 50));
+        var result = Simulator.Run(Profile(1300, 1000), TestNetworks.TwoNode(0, 0), ExampleParameters(initialEnergyKwh: 50));
         var step = result.Steps[0];
 
         Assert.Equal(38.0, step.DischargePowerKw, tolerance: 0.01);
@@ -94,9 +94,9 @@ public class SimulatorTests
     [Fact]
     public void BatteryAndGeneratorInsufficient_ExcessIsRecordedAsUncovered()
     {
-        // PLAN.md, faza 3, test 5: opterećenje 1500 kW, potrebno 400 kW.
+        // Opterećenje 1500 kW, potrebno 400 kW.
         // Baterija 100 kW + agregat 250 kW = 350 kW → nepokriveno 50 kW, iz mreže 1150 kW.
-        var result = Simulator.Run(Profile(1500, 1000), TestNetworks.TwoNode(0, 0), PlanParameters());
+        var result = Simulator.Run(Profile(1500, 1000), TestNetworks.TwoNode(0, 0), ExampleParameters());
         var step = result.Steps[0];
 
         Assert.Equal(100.0, step.DischargePowerKw, tolerance: 0.01);
@@ -108,8 +108,8 @@ public class SimulatorTests
     [Fact]
     public void RandomProfile_EnergyStaysWithinLimits_AndNeverChargesAndDischargesTogether()
     {
-        // PLAN.md, faza 3, testovi 2 i 3: 10 dana sa korakom 15 min, mreža sa gubicima.
-        var parameters = PlanParameters();
+        // 10 dana sa korakom 15 min, mreža sa gubicima.
+        var parameters = ExampleParameters();
         var result = Simulator.Run(RandomProfile(seed: 42, count: 960, minKw: 700, maxKw: 1600), TestNetworks.Example(), parameters);
 
         Assert.All(result.Steps, step =>
@@ -127,9 +127,9 @@ public class SimulatorTests
     [Fact]
     public void NetworkWithLosses_EnoughCapacity_GridPowerNeverExceedsLimit()
     {
-        // PLAN.md, faza 3, test 4. Agregat od 400 kW sam pokriva najveće moguće prekoračenje
+        // Agregat od 400 kW sam pokriva najveće moguće prekoračenje
         // (1300 − 1100 = 200 kW plus gubici), pa nepokrivenih prekoračenja ne sme biti.
-        var parameters = PlanParameters() with { Generator = new GeneratorParameters { NominalPowerKw = 400 } };
+        var parameters = ExampleParameters() with { Generator = new GeneratorParameters { NominalPowerKw = 400 } };
         var result = Simulator.Run(RandomProfile(seed: 7, count: 960, minKw: 600, maxKw: 1300), TestNetworks.Example(), parameters);
 
         Assert.All(result.Steps, step =>
@@ -148,9 +148,9 @@ public class SimulatorTests
     [Fact]
     public void NetworkWithLosses_InjectionNeededIsLessThanExcessWithoutControl()
     {
-        // Na mreži sa gubicima baterija smanjuje i gubitke na vodu 0–1 (faza 2, test 4),
+        // Na mreži sa gubicima baterija smanjuje i gubitke na vodu 0–1 (vidi RadialPowerFlowTests),
         // pa je za isto smanjenje snage na korenu potrebna nešto manja injekcija.
-        var result = Simulator.Run(Profile(1300, 1000), TestNetworks.Example(), PlanParameters());
+        var result = Simulator.Run(Profile(1300, 1000), TestNetworks.Example(), ExampleParameters());
         var step = result.Steps[0];
         double excessWithoutControlKw = step.GridPowerWithoutControlKw - 1100;
 
@@ -161,7 +161,7 @@ public class SimulatorTests
     [Fact]
     public void FullBattery_WithoutExceedance_DoesNotCharge()
     {
-        var result = Simulator.Run(Profile(900, 900), TestNetworks.TwoNode(0, 0), PlanParameters(initialEnergyKwh: 200));
+        var result = Simulator.Run(Profile(900, 900), TestNetworks.TwoNode(0, 0), ExampleParameters(initialEnergyKwh: 200));
 
         Assert.All(result.Steps, step =>
         {
@@ -174,7 +174,7 @@ public class SimulatorTests
     public void Steps_RecordTimestampLoadLossesAndVoltages()
     {
         var network = TestNetworks.Example();
-        var result = Simulator.Run(Profile(1000, 1050), network, PlanParameters());
+        var result = Simulator.Run(Profile(1000, 1050), network, ExampleParameters());
 
         Assert.Equal(0.25, result.TimeStepHours);
         Assert.Equal(Start.AddMinutes(15), result.Steps[1].Timestamp);

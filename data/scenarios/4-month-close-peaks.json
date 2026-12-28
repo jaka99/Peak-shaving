@@ -1,0 +1,11 @@
+{
+  "name": "4. Mesec sa dva bliska vrha",
+  "description": "Mesec dana po dvotarifnom sistemu. 17. 3. ima dva vrha razmaknuta 1 h: baterija se između njih ne napuni, pa drugi vrh ostaje nepokriven.",
+  "networkFile": "../network.json",
+  "profileFile": "../profiles/month.csv",
+  "tariffFile": "../tariff-two-rate.csv",
+  "gridLimitKw": 1150,
+  "battery": { "capacityKwh": 500, "minEnergyKwh": 50, "maxEnergyKwh": 475, "maxChargePowerKw": 150, "maxDischargePowerKw": 250, "chargeEfficiency": 0.95, "dischargeEfficiency": 0.95, "initialEnergyKwh": 475 },
+  "generator": { "nominalPowerKw": 100 },
+  "prices": { "demandPriceRsdPerKwMonth": 1000, "energyPriceRsdPerKwh": 15, "generatorPriceRsdPerKwh": 40 }
+}

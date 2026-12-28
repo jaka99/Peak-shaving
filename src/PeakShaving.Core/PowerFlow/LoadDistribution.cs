@@ -5,7 +5,7 @@ namespace PeakShaving.Core.PowerFlow;
 /// <summary>
 /// Raspoređuje ukupno opterećenje data centra iz profila po čvorovima mreže, prema udelu
 /// (loadShare) i faktoru snage svakog čvora. Rezultat je ulaz u RadialPowerFlow.
-/// U fazi 3 simulator ovo poziva u svakom koraku i dodaje injekciju baterije i agregata.
+/// Simulator ovo poziva u svakom koraku i dodaje injekciju baterije i agregata.
 /// </summary>
 public static class LoadDistribution
 {

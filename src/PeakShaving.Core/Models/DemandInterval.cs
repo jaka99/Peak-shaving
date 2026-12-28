@@ -3,7 +3,7 @@ namespace PeakShaving.Core.Models;
 /// <summary>
 /// Jedan petnaestominutni interval obračuna: početak (poravnat sa satom, npr. 10:15) i srednja
 /// snaga preuzeta iz mreže u tom intervalu. Najveći od ovih proseka je obračunska snaga.
-/// Pravi ga DemandCalculator; u fazi 6 se crta na grafiku.
+/// Pravi ga DemandCalculator; prozor ga crta na grafiku.
 /// </summary>
 public sealed record DemandInterval
 {

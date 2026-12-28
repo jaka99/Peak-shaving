@@ -4,7 +4,7 @@ namespace PeakShaving.Core.Tests.Models;
 
 /// <summary>
 /// Testovi mreže napravljene direktno u kodu, bez JSON-a. Tako će je praviti testovi
-/// tokova snaga u fazi 2, pa i tada mora da važi ista provera ispravnosti.
+/// tokova snaga, pa i tada mora da važi ista provera ispravnosti.
 /// </summary>
 public class NetworkModelTests
 {
@@ -15,9 +15,9 @@ public class NetworkModelTests
         new() { FromNodeId = from, ToNodeId = to, ResistanceOhm = 1.0, ReactanceOhm = 2.0 };
 
     [Fact]
-    public void TwoNodeNetwork_FromPlanPhase2_IsValid()
+    public void TwoNodeNetwork_IsValid()
     {
-        // Mreža iz testa 1 faze 2: koren 0, vod 0–1 (R = 1 Ω, X = 2 Ω), opterećenje u čvoru 1.
+        // Dvočvorna mreža iz ručnog primera tokova snaga: koren 0, vod 0–1 (R = 1 Ω, X = 2 Ω), opterećenje u čvoru 1.
         var network = new NetworkModel(
             rootVoltageKv: 10.0,
             nodes: [Node(0), Node(1, loadShare: 1.0, battery: true, generator: true)],

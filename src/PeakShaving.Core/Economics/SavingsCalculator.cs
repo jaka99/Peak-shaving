@@ -4,7 +4,7 @@ namespace PeakShaving.Core.Economics;
 
 /// <summary>
 /// Računa energiju i troškove jedne simulacije i neto uštedu upravljanja u odnosu na slučaj bez
-/// upravljanja, po formuli iz ključnih odluka u CLAUDE.md. Gubici u bateriji i vodovima su već
+/// upravljanja, po formuli iz specifikacije. Gubici u bateriji i vodovima su već
 /// sadržani u energiji iz mreže, pa se ne oduzimaju ponovo. Koristi ga SummaryCalculator.
 /// </summary>
 public static class SavingsCalculator

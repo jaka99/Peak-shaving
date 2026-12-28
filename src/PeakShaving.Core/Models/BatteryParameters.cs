@@ -4,7 +4,7 @@ namespace PeakShaving.Core.Models;
 /// Parametri baterijskog sistema (BESS) koje korisnik zadaje pre simulacije.
 /// Stanje baterije se u celom projektu vodi kao energija u kWh; granice napunjenosti su
 /// zato takođe u kWh, a procenat (SoC %) se računa samo za prikaz.
-/// Koriste ih SimulationParameters i, u fazi 3, baterija i kontroler.
+/// Koriste ih SimulationParameters, baterija i kontroler.
 /// </summary>
 public sealed record BatteryParameters
 {

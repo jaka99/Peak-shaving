@@ -1,0 +1,10 @@
+{
+  "name": "1. Tipičan dan sa umerenim vrhom",
+  "description": "Vrh od +200 kW u trajanju 1,5 h. Baterija ga pokriva sama, agregat nije potreban.",
+  "networkFile": "../network.json",
+  "profileFile": "../profiles/typical-day.csv",
+  "gridLimitKw": 1150,
+  "battery": { "capacityKwh": 500, "minEnergyKwh": 50, "maxEnergyKwh": 475, "maxChargePowerKw": 150, "maxDischargePowerKw": 250, "chargeEfficiency": 0.95, "dischargeEfficiency": 0.95, "initialEnergyKwh": 475 },
+  "generator": { "nominalPowerKw": 300 },
+  "prices": { "demandPriceRsdPerKwMonth": 1000, "energyPriceRsdPerKwh": 15, "generatorPriceRsdPerKwh": 40 }
+}

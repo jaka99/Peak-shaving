@@ -5,7 +5,7 @@ namespace PeakShaving.Core.Economics;
 /// <summary>
 /// Računa petnaestominutne proseke snage preuzete iz mreže i obračunsku snagu (najveći prosek),
 /// kao što to radi brojilo. Intervali su poravnati sa satom (:00, :15, :30, :45).
-/// Koriste ga SavingsCalculator i SummaryCalculator, a u fazi 6 grafik proseka.
+/// Koriste ga SavingsCalculator i SummaryCalculator, a prozor ga koristi za grafik proseka.
 /// </summary>
 public static class DemandCalculator
 {

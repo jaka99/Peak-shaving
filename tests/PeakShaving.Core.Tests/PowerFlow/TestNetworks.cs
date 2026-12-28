@@ -3,8 +3,8 @@ using PeakShaving.Core.Models;
 namespace PeakShaving.Core.Tests.PowerFlow;
 
 /// <summary>
-/// Mreže za testove tokova snaga, napravljene direktno u kodu. Dvočvorna mreža je primer 1
-/// iz faze 2 u PLAN.md; primer mreže je topologija iz faze 5, sa vodovima kao u testovima faze 1.
+/// Mreže za testove tokova snaga, napravljene direktno u kodu. Dvočvorna mreža je ručni
+/// primer tokova snaga; primer mreže ima topologiju iz data/network.json, sa jednostavnijim vodovima.
 /// </summary>
 internal static class TestNetworks
 {

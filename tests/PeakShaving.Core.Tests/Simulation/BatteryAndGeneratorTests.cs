@@ -4,7 +4,7 @@ using PeakShaving.Core.Simulation;
 namespace PeakShaving.Core.Tests.Simulation;
 
 /// <summary>
-/// Testovi baterije i agregata. Parametri baterije su iz ručnog primera faze 3 u PLAN.md
+/// Testovi baterije i agregata. Parametri baterije su iz ručnog primera simulacije
 /// (C = 200 kWh, E_min = 40, E_max = 200, P_max = 100 kW, η = 0,95), a korak je Δt = 0,25 h.
 /// </summary>
 public class BatteryAndGeneratorTests

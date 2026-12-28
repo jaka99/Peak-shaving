@@ -1,0 +1,43 @@
+// Primer mikromreže AI data centra . Napon napojne tačke 10 kV.
+//
+// 0 napojna tačka
+// └── 1 glavna sabirnica (baterija + agregat)
+//     ├── 2 serverska hala A
+//     ├── 3 serverska hala B
+//     │   └── 5 pomoćna potrošnja
+//     └── 4 rashladni sistem
+//
+// Impedanse su namerno veće od onih u kratkim kablovima unutar jednog kompleksa, da bi pri vršnom
+// opterećenju (1500 kW) gubici bili oko 2 % i pad napona do najdaljeg čvora oko 4 %, pa da se efekti
+// vide na graficima.
+{
+  "rootVoltageKv": 10.0,
+  "nodes": [
+    { "id": 0, "name": "Napojna tačka" },
+
+    // Vod 0–1: priključni vod i transformator — najveća reaktansa (X/R = 2,5).
+    { "id": 1, "name": "Glavna sabirnica", "parentId": 0,
+      "resistanceOhm": 0.8, "reactanceOhm": 2.0,
+      "loadShare": 0.0, "powerFactor": 1.0,
+      "hasBattery": true, "hasGenerator": true },
+
+    // Serverske hale: IT oprema sa korekcijom faktora snage u napajanjima, cos φ = 0,95.
+    { "id": 2, "name": "Serverska hala A", "parentId": 1,
+      "resistanceOhm": 1.2, "reactanceOhm": 0.9,
+      "loadShare": 0.35, "powerFactor": 0.95 },
+
+    { "id": 3, "name": "Serverska hala B", "parentId": 1,
+      "resistanceOhm": 1.2, "reactanceOhm": 0.9,
+      "loadShare": 0.30, "powerFactor": 0.95 },
+
+    // Rashladni sistem: kompresori i pumpe (asinhroni motori), niži faktor snage cos φ = 0,85.
+    { "id": 4, "name": "Rashladni sistem", "parentId": 1,
+      "resistanceOhm": 1.5, "reactanceOhm": 1.0,
+      "loadShare": 0.25, "powerFactor": 0.85 },
+
+    // Pomoćna potrošnja (osvetljenje, kancelarije), napaja se preko hale B — najdalji čvor.
+    { "id": 5, "name": "Pomoćna potrošnja", "parentId": 3,
+      "resistanceOhm": 2.0, "reactanceOhm": 1.0,
+      "loadShare": 0.10, "powerFactor": 0.90 }
+  ]
+}

@@ -3,15 +3,15 @@ using PeakShaving.Core.Models;
 namespace PeakShaving.Core.Tests.Economics;
 
 /// <summary>
-/// Zajednički podaci za testove obračuna: parametri i cene iz faza 3 i 4 u PLAN.md
+/// Zajednički podaci za testove obračuna: parametri i cene iz ručnog primera
 /// i pravljenje profila sa zadatim korakom.
 /// </summary>
 internal static class EconomicsTestData
 {
     public static readonly DateTime Start = new(2026, 1, 1, 0, 0, 0);
 
-    // Parametri iz faze 3 u PLAN.md, cene iz faze 4: snaga 1000 din/kW, energija 15 din/kWh, agregat 40 din/kWh.
-    public static SimulationParameters PlanParameters(IReadOnlyList<double>? tariff = null) => new()
+    // Parametri i cene ručnog primera: snaga 1000 din/kW, energija 15 din/kWh, agregat 40 din/kWh.
+    public static SimulationParameters ExampleParameters(IReadOnlyList<double>? tariff = null) => new()
     {
         GridLimitKw = 1100,
         Battery = new BatteryParameters

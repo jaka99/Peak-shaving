@@ -6,7 +6,7 @@ namespace PeakShaving.Core.PowerFlow;
 /// <summary>
 /// Proračun tokova snaga u radijalnoj mreži metodom sumiranja snaga (backward/forward sweep sa snagama).
 /// Za zadate snage u čvorovima računa tokove i gubitke u vodovima, napone čvorova i snagu na napojnoj
-/// tački. Algoritam je tačno onaj iz ključnih odluka u CLAUDE.md. U fazi 3 ga u svakom koraku
+/// tački. U svakom koraku
 /// simulacije poziva kontroler, da bi izmerio snagu preuzetu iz mreže.
 /// </summary>
 public sealed class RadialPowerFlow
@@ -53,7 +53,7 @@ public sealed class RadialPowerFlow
 
     /// <summary>
     /// Radi tačno zadati broj iteracija, bez provere konvergencije. Služi samo testovima,
-    /// da bi se rezultati posle 1. i 2. iteracije uporedili sa ručno izračunatom tabelom u PLAN.md.
+    /// da bi se rezultati posle 1. i 2. iteracije uporedili sa ručno izračunatom tabelom.
     /// </summary>
     internal PowerFlowResult SolveWithFixedIterations(IReadOnlyDictionary<int, NodePower> nodePowers, int iterations)
     {

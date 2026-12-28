@@ -3,7 +3,7 @@ namespace PeakShaving.Core.Models;
 /// <summary>
 /// Cene za obračun troškova, u dinarima: obračunska snaga, energija iz mreže i energija iz agregata.
 /// Cena energije iz mreže može biti jedinstvena ili zadata tarifnim profilom (24 cene, po jedna
-/// za svaki sat u danu). Koriste je SimulationParameters i obračun uštede u fazi 4.
+/// za svaki sat u danu). Koriste je SimulationParameters i obračun uštede.
 /// </summary>
 public sealed record PriceParameters
 {

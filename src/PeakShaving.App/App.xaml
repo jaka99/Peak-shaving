@@ -1,7 +1,7 @@
 <Application x:Class="PeakShaving.App.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             StartupUri="Views/MainWindow.xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Prozor se ne otvara preko StartupUri, nego u App.xaml.cs (OnStartup), jer mu treba ViewModel. -->
     <Application.Resources>
     </Application.Resources>
 </Application>

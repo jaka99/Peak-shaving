@@ -3,7 +3,7 @@ namespace PeakShaving.Core.Models;
 /// <summary>
 /// Sve što se prikazuje posle simulacije: pokazatelji bez upravljanja i sa njim, neto ušteda i
 /// spisak prekoračenja sa stanjem baterije na početku svakog. Pravi ga SummaryCalculator;
-/// u fazi 6 ga prikazuje prozor, a u fazi 7 ulazi u izveštaj.
+/// prikazuje ga prozor.
 /// </summary>
 public sealed record SimulationSummary
 {

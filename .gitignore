@@ -3,7 +3,7 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
-# Ceo folder docs/ (plan, specifikacija, dokumentacija faza) ostaje samo lokalno, ne ide na GitHub.
+# Folder docs/ (lične beleške) ostaje samo lokalno, ne ide na GitHub.
 docs/
 
 # dotenv files

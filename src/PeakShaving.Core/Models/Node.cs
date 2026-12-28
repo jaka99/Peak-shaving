@@ -4,7 +4,7 @@ namespace PeakShaving.Core.Models;
 /// Čvor radijalne mreže: napojna tačka (koren), sabirnica ili mesto potrošnje.
 /// Čuva udeo ukupnog opterećenja koji je u ovom čvoru, faktor snage i oznaku da li su
 /// ovde baterija i agregat. Veza sa roditeljem nije ovde, nego u vodu (Branch).
-/// Koriste ga NetworkModel, NetworkReader i proračun tokova snaga (faza 2).
+/// Koriste ga NetworkModel, NetworkReader i proračun tokova snaga.
 /// </summary>
 public sealed record Node
 {

@@ -3,7 +3,7 @@ namespace PeakShaving.Core.Models;
 /// <summary>
 /// Vremenska serija ukupnog opterećenja data centra sa stalnim korakom.
 /// Pri pravljenju proverava da je korak stalan i da se u 15 minuta uklapa ceo broj koraka,
-/// jer se u fazi 4 računaju petnaestominutni proseci. Pravi ga CsvProfileReader, a koristi simulator.
+/// jer se iz njega računaju petnaestominutni proseci. Pravi ga CsvProfileReader, a koristi simulator.
 /// </summary>
 public sealed class LoadProfile
 {

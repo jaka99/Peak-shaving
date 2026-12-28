@@ -3,7 +3,7 @@ namespace PeakShaving.Core.Models;
 /// <summary>
 /// Rezultat jednog koraka simulacije: opterećenje, snaga iz mreže bez upravljanja i sa njim,
 /// odluke o bateriji i agregatu, energija baterije posle koraka, gubici i naponi.
-/// Pravi ga Simulator; u fazi 4 iz niza ovih koraka računa se obračun, a u fazi 6 crtaju grafici.
+/// Pravi ga Simulator; iz niza ovih koraka računa se obračun i crtaju grafici.
 /// </summary>
 public sealed record SimulationStep
 {

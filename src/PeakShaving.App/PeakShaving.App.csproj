@@ -18,6 +18,12 @@
     <ProjectReference Include="..\PeakShaving.Core\PeakShaving.Core.csproj" />
   </ItemGroup>
 
+  <!-- Fajlovi iz data/ (mreža, tarifa, profili, scenariji) kopiraju se uz aplikaciju, u folder data/,
+       da bi dijalozi „Učitaj …" odmah otvarali primere. -->
+  <ItemGroup>
+    <None Include="..\..\data\**\*" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="ScottPlot.WPF" Version="5.1.59" />

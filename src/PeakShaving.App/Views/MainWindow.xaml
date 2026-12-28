@@ -1,9 +1,279 @@
 <Window x:Class="PeakShaving.App.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:PeakShaving.App.ViewModels"
+        xmlns:ScottPlot="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
         Title="Peak Shaving &amp; Demand Control"
-        Height="720" Width="1280"
+        Height="860" Width="1440" MinHeight="640" MinWidth="1000"
         WindowStartupLocation="CenterScreen">
-    <!-- Prazan prozor iz faze 0. Raspored (parametri, grafici, pokazatelji) dolazi u fazi 6. -->
-    <Grid />
+
+    <!--
+      Raspored: levo parametri i dugmad, desno kartice sa graficima,
+      dole tabela pokazatelja. Sve vrednosti su povezane (Binding) sa svojstvima MainViewModel-a;
+      grafike crta MainWindow.xaml.cs, jer ScottPlot ne podržava binding.
+    -->
+
+    <Window.Resources>
+        <!-- Naziv polja levo od unosa. -->
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Width" Value="170" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <!--
+          Polje za unos. Kada provera u ViewModel-u (INotifyDataErrorInfo) javi grešku, WPF prikaže
+          ErrorTemplate: crveni okvir i poruku ispod polja. Donja margina se tada poveća, da poruka
+          ne prekrije sledeće polje.
+        -->
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,2,0,2" />
+            <Setter Property="Padding" Value="2" />
+            <Setter Property="Validation.ErrorTemplate">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <StackPanel>
+                            <Border BorderBrush="Firebrick" BorderThickness="1">
+                                <AdornedElementPlaceholder />
+                            </Border>
+                            <TextBlock Foreground="Firebrick" FontSize="11" TextWrapping="Wrap" MaxWidth="300"
+                                       Text="{Binding [0].ErrorContent}" />
+                        </StackPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="True">
+                    <Setter Property="Margin" Value="0,2,0,32" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="GroupBox">
+            <Setter Property="Margin" Value="0,6,0,0" />
+            <Setter Property="Padding" Value="6,4" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="0,2" />
+            <Setter Property="Padding" Value="6,3" />
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="CanUserSortColumns" Value="False" />
+        </Style>
+
+        <!-- Brojevi u tabelama poravnati udesno. -->
+        <Style x:Key="RightAligned" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="340" />
+            <ColumnDefinition Width="8" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ═══════════════ Levo: podaci, parametri, pokretanje ═══════════════ -->
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="{Binding ScenarioName}" FontWeight="Bold" FontSize="14" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding ScenarioDescription}" TextWrapping="Wrap" Foreground="DimGray" Margin="0,2,0,6" />
+
+                <Button Content="Učitaj scenario…" Command="{Binding LoadScenarioCommand}" FontWeight="Bold" />
+                <UniformGrid Columns="2">
+                    <Button Content="Učitaj profil…" Command="{Binding LoadProfileCommand}" Margin="0,2,2,2" />
+                    <Button Content="Učitaj mrežu…" Command="{Binding LoadNetworkCommand}" Margin="2,2,0,2" />
+                    <Button Content="Učitaj tarifu…" Command="{Binding LoadTariffCommand}" Margin="0,2,2,2" />
+                    <Button Content="Ukloni tarifu" Command="{Binding ClearTariffCommand}" Margin="2,2,0,2" />
+                </UniformGrid>
+
+                <GroupBox Header="Učitani podaci">
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock Text="Profil:" Width="60" />
+                            <TextBlock Text="{Binding ProfileInfo}" TextWrapping="Wrap" />
+                        </DockPanel>
+                        <DockPanel>
+                            <TextBlock Text="Mreža:" Width="60" />
+                            <TextBlock Text="{Binding NetworkInfo}" TextWrapping="Wrap" />
+                        </DockPanel>
+                        <DockPanel>
+                            <TextBlock Text="Tarifa:" Width="60" />
+                            <TextBlock Text="{Binding TariffInfo}" TextWrapping="Wrap" />
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Granica">
+                    <DockPanel>
+                        <TextBlock Text="Granica snage iz mreže [kW]" Style="{StaticResource FieldLabel}" />
+                        <TextBox Text="{Binding GridLimitKw}" />
+                    </DockPanel>
+                </GroupBox>
+
+                <GroupBox Header="Baterija">
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock Text="Kapacitet [kWh]" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding BatteryCapacityKwh}" />
+                        </DockPanel>
+                        <DockPanel>
+                            <TextBlock Text="Najmanje stanje [%]" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding MinStateOfChargePercent}" />
+                        </DockPanel>
+                        <DockPanel>
+                            <TextBlock Text="Najveće stanje [%]" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding MaxStateOfChargePercent}" />
+                        </DockPanel>
+                        <DockPanel>
+                            <TextBlock Text="Početno stanje [%]" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding InitialStateOfChargePercent}" />
+                        </DockPanel>
+                        <DockPanel>
+                            <TextBlock Text="Najveća snaga punjenja [kW]" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding MaxChargePowerKw}" />
+                        </DockPanel>
+                        <DockPanel>
+                            <TextBlock Text="Najveća snaga pražnjenja [kW]" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding MaxDischargePowerKw}" />
+                        </DockPanel>
+                        <DockPanel>
+                            <TextBlock Text="Stepen korisnosti punjenja" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding ChargeEfficiency}" />
+                        </DockPanel>
+                        <DockPanel>
+                            <TextBlock Text="Stepen korisnosti pražnjenja" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding DischargeEfficiency}" />
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Agregat">
+                    <DockPanel>
+                        <TextBlock Text="Nominalna snaga [kW]" Style="{StaticResource FieldLabel}" />
+                        <TextBox Text="{Binding GeneratorNominalPowerKw}" />
+                    </DockPanel>
+                </GroupBox>
+
+                <GroupBox Header="Cene">
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock Text="Obračunska snaga [din/kW mes.]" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding DemandPriceRsdPerKwMonth}" />
+                        </DockPanel>
+                        <DockPanel>
+                            <TextBlock Text="Energija iz mreže [din/kWh]" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding EnergyPriceRsdPerKwh}" />
+                        </DockPanel>
+                        <DockPanel>
+                            <TextBlock Text="Energija agregata [din/kWh]" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding GeneratorPriceRsdPerKwh}" />
+                        </DockPanel>
+                        <TextBlock Text="Kada je učitana tarifa, cena energije iz mreže uzima se iz nje."
+                                   TextWrapping="Wrap" Foreground="DimGray" FontSize="11" />
+                    </StackPanel>
+                </GroupBox>
+
+                <TextBlock Text="Brojevi se unose sa decimalnom tačkom (npr. 0.95)."
+                           Foreground="DimGray" FontSize="11" Margin="0,6,0,0" />
+
+                <Button Content="Pokreni simulaciju" Command="{Binding RunSimulationCommand}"
+                        FontWeight="Bold" FontSize="14" Padding="6,6" Margin="0,8,0,4" />
+                <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ═══════════════ Desno: grafici i tabele ═══════════════ -->
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" MinHeight="250" />
+                <RowDefinition Height="6" />
+                <RowDefinition Height="300" MinHeight="120" />
+            </Grid.RowDefinitions>
+
+            <TabControl Grid.Row="0">
+                <TabItem Header="Opterećenje i snaga iz mreže">
+                    <ScottPlot:WpfPlot x:Name="PowerPlot" />
+                </TabItem>
+                <TabItem Header="Baterija i agregat">
+                    <ScottPlot:WpfPlot x:Name="BatteryPlot" />
+                </TabItem>
+                <TabItem Header="Naponi čvorova">
+                    <ScottPlot:WpfPlot x:Name="VoltagePlot" />
+                </TabItem>
+                <TabItem Header="Gubici u vodovima">
+                    <ScottPlot:WpfPlot x:Name="LossPlot" />
+                </TabItem>
+                <TabItem Header="Poređenje granica">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <DockPanel Grid.Row="0" Margin="4">
+                            <TextBlock Text="Granice [kW], odvojene sa „;&quot;:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <Button DockPanel.Dock="Right" Content="Uporedi granice" Command="{Binding CompareLimitsCommand}"
+                                    Margin="6,0,0,0" />
+                            <TextBox Text="{Binding GridLimitsText}" />
+                        </DockPanel>
+                        <ScottPlot:WpfPlot x:Name="SweepPlot" Grid.Row="1" />
+                        <DataGrid Grid.Row="2" ItemsSource="{Binding SweepRows}" MaxHeight="200">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Granica [kW]" Binding="{Binding GridLimit}" ElementStyle="{StaticResource RightAligned}" />
+                                <DataGridTextColumn Header="Obračunska snaga sa upr. [kW]" Binding="{Binding BillingDemand}" ElementStyle="{StaticResource RightAligned}" />
+                                <DataGridTextColumn Header="Prekoračenja bez upr." Binding="{Binding ExceedanceCount}" ElementStyle="{StaticResource RightAligned}" />
+                                <DataGridTextColumn Header="Nepokrivena" Binding="{Binding UncoveredCount}" ElementStyle="{StaticResource RightAligned}" />
+                                <DataGridTextColumn Header="Ušteda na snazi [din]" Binding="{Binding DemandSavings}" ElementStyle="{StaticResource RightAligned}" />
+                                <DataGridTextColumn Header="Ušteda na energiji [din]" Binding="{Binding EnergySavings}" ElementStyle="{StaticResource RightAligned}" />
+                                <DataGridTextColumn Header="Trošak agregata [din]" Binding="{Binding GeneratorCost}" ElementStyle="{StaticResource RightAligned}" />
+                                <DataGridTextColumn Header="Neto ušteda [din]" Binding="{Binding NetSavings}" ElementStyle="{StaticResource RightAligned}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+
+            <!-- Razdelnik: mišem se pomera granica između grafika i tabela. -->
+            <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="LightGray" />
+
+            <TabControl Grid.Row="2">
+                <TabItem Header="Pokazatelji">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Bottom" Text="{Binding ShortProfileNotice}" TextWrapping="Wrap"
+                                   Foreground="DarkOrange" Margin="4" />
+                        <DataGrid ItemsSource="{Binding Indicators}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Pokazatelj" Binding="{Binding Name}" Width="2*" />
+                                <DataGridTextColumn Header="Bez upravljanja" Binding="{Binding WithoutControl}" Width="*" ElementStyle="{StaticResource RightAligned}" />
+                                <DataGridTextColumn Header="Sa upravljanjem" Binding="{Binding WithControl}" Width="*" ElementStyle="{StaticResource RightAligned}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </TabItem>
+                <TabItem Header="Prekoračenja i stanje baterije">
+                    <DataGrid ItemsSource="{Binding Exceedances}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Početak" Binding="{Binding Start}" />
+                            <DataGridTextColumn Header="Trajanje" Binding="{Binding Duration}" ElementStyle="{StaticResource RightAligned}" />
+                            <DataGridTextColumn Header="Najveći višak bez upr." Binding="{Binding MaxExcess}" ElementStyle="{StaticResource RightAligned}" />
+                            <DataGridTextColumn Header="Energija baterije na početku" Binding="{Binding BatteryEnergy}" ElementStyle="{StaticResource RightAligned}" />
+                            <DataGridTextColumn Header="Stanje napunjenosti na početku" Binding="{Binding StateOfCharge}" ElementStyle="{StaticResource RightAligned}" />
+                            <DataGridTextColumn Header="Pokriveno" Binding="{Binding Covered}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </Grid>
 </Window>

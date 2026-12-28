@@ -4,12 +4,12 @@ namespace PeakShaving.Core.Tests.Models;
 
 /// <summary>
 /// Testovi provere ulaznih parametara (baterija, agregat, cene, simulacija).
-/// Ispravni parametri su oni iz ručnog primera faze 3 u PLAN.md; svaki test
+/// Ispravni parametri su oni iz ručnog primera simulacije; svaki test
 /// pokvari tačno jednu vrednost i očekuje da Validate() to prijavi.
 /// </summary>
 public class ParametersTests
 {
-    // Parametri baterije iz faze 3 u PLAN.md.
+    // Parametri baterije iz ručnog primera simulacije.
     private static BatteryParameters ValidBattery() => new()
     {
         CapacityKwh = 200,

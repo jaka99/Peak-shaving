@@ -3,7 +3,7 @@ namespace PeakShaving.Core;
 /// <summary>
 /// Preračunavanje jedinica na jednom mestu. Jezgro interno radi u kW, kvar, kV i Ω,
 /// ali formule tokova snaga sa tim jedinicama daju rezultat u W (gubici) i u V (pad napona).
-/// Koristi je RadialPowerFlow (faza 2), da se faktor 1000 ne bi ručno pisao po kodu.
+/// Koristi je RadialPowerFlow, da se faktor 1000 ne bi ručno pisao po kodu.
 /// </summary>
 public static class UnitConversion
 {

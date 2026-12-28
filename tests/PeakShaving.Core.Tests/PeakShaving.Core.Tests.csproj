@@ -23,6 +23,12 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <!-- Fajlovi iz data/ (mreža, profili, scenariji) kopiraju se uz testove, u folder data/,
+       da bi testovi scenarija proveravali baš fajlove koje učitava i aplikacija. -->
+  <ItemGroup>
+    <None Include="..\..\data\**\*" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\src\PeakShaving.Core\PeakShaving.Core.csproj" />
   </ItemGroup>
